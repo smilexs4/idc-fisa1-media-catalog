@@ -1,0 +1,13 @@
+<section id="impl-decisions" class="alt" data-transition="fade">
+<h2 class="title">Decisions in the code</h2>
+<div class="tiles3">
+<div class="tile"><x-icon name="Check" class="tile-icon"></x-icon><div><p class="tile-name">Every readable container</p><p class="tile-sub">MP4 · MOV · MKV · OGG · AVI, container recorded</p></div></div>
+<div class="tile"><x-icon name="Key" class="tile-icon"></x-icon><div><p class="tile-name">id = sha1(path)</p><p class="tile-sub">reprocessing overwrites, never duplicates</p></div></div>
+<div class="tile"><x-icon name="Search" class="tile-icon"></x-icon><div><p class="tile-name">Copies: two records</p><p class="tile-sub">contentHash shows same bytes, different names</p></div></div>
+<div class="tile"><x-icon name="Link" class="tile-icon"></x-icon><div><p class="tile-name">Film from the name</p><p class="tile-sub">prefix before __ · filmMatch when not found</p></div></div>
+<div class="tile"><x-icon name="Play" class="tile-icon"></x-icon><div><p class="tile-name">Previews outside raw/</p><p class="tile-sub">previews/&lt;path&gt;.jpg · 320 px · same name on rerun</p></div></div>
+<div class="tile"><x-icon name="Lock" class="tile-icon"></x-icon><div><p class="tile-name">No GPS stored</p><p class="tile-sub">EXIF: make, model, date only</p></div></div>
+</div>
+<div class="foot"><p class="foot-text">Closes two open questions: other containers, duplicates</p><p class="pg"></p></div>
+<aside>The open questions about other containers and duplicates are settled in the code. We accept any container FFmpeg can read and record which one it was. Each blob path gets exactly one record, so reprocessing updates it; a copy under another name is a separate record, and the content hash lets the report find such copies. Film metadata comes from the file name prefix. We store no location data from photos.</aside>
+</section>

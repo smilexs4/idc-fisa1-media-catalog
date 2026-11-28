@@ -1,0 +1,35 @@
+# --- course material from the teacher (not ours to publish) ---
+IDC_TM-II_*.html
+U[0-9]*/
+# semigroup sheet: contains other students' e-mail addresses
+Alegere_semigrupa*.xlsx
+
+# --- large or rebuildable media ---
+# downloaded films, posters and our own phone media (shared via Teams/OneDrive instead)
+res/
+# test media is rebuilt by scripts/build_testdata.py; keep only the manifest, README and film catalog
+testdata/raw/clipuri/
+testdata/raw/afise/
+testdata/edge/
+# static Linux FFmpeg (160 MB, GPL): scripts/get_ffmpeg_linux.py downloads it
+function_app/bin/
+
+# --- generated output: keep only the result summaries ---
+out/*
+!out/local_run/
+out/local_run/*
+!out/local_run/report.md
+!out/cloud_run/
+out/cloud_run/*
+!out/cloud_run/summary.json
+
+# --- screenshots with account details (e-mail, subscription id): cropped copies are kept ---
+presentation/screenshots/originals/
+
+# --- local tooling ---
+__pycache__/
+*.pyc
+.venv/
+.claude/
+local.settings.json
+*.pbix.bak

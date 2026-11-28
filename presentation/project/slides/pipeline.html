@@ -1,0 +1,23 @@
+<section id="pipeline" data-transition="fade">
+<h2 class="title title-tight">Pipeline in the assignment</h2>
+<!-- raw 0,260,296,180  grid 342,260,296,180  fn 684,260,296,180  cosmos 1026,260,296,180  pbi 1368,260,296,180  previews 1026,40,296,120  csv 684,540,296,120 -->
+<div class="diagram">
+<div class="node" style="left:0px; top:260px; width:296px; height:180px"><p class="node-svc">ADLS Gen2</p><p class="node-code">raw/</p><p class="node-sub">S1 clips · S2 posters</p></div>
+<div class="node" style="left:342px; top:260px; width:296px; height:180px"><p class="node-svc">Event Grid</p><p class="node-name">Trigger</p><p class="node-sub">BlobCreated event</p></div>
+<div class="node node-core" style="left:684px; top:260px; width:296px; height:180px"><p class="node-svc">Azure Functions</p><p class="node-name">Process file</p><p class="node-sub">validate · extract · preview</p></div>
+<div class="node" style="left:1026px; top:260px; width:296px; height:180px"><p class="node-svc">Cosmos DB</p><p class="node-name">Catalog · I1</p><p class="node-sub">one record per file</p></div>
+<div class="node" style="left:1368px; top:260px; width:296px; height:180px"><p class="node-svc">Power BI</p><p class="node-name">Report · I7</p><p class="node-sub">type · resolution · duration</p></div>
+<div class="node" style="left:1026px; top:40px; width:296px; height:120px"><p class="node-svc">ADLS Gen2</p><p class="node-code">previews/</p></div>
+<div class="node" style="left:684px; top:540px; width:296px; height:120px"><p class="node-svc">ADLS Gen2 · S3</p><p class="node-code">filme.csv</p></div>
+<x-connector class="wire" x1="296" y1="350" x2="342" y2="350"></x-connector>
+<x-connector class="wire" x1="638" y1="350" x2="684" y2="350"></x-connector>
+<x-connector class="wire" x1="980" y1="350" x2="1026" y2="350"></x-connector>
+<x-connector class="wire" x1="1322" y1="350" x2="1368" y2="350"></x-connector>
+<x-connector class="wire" x1="832" y1="260" x2="1026" y2="100" route="vh"></x-connector>
+<x-connector class="wire" x1="832" y1="540" x2="832" y2="440"></x-connector>
+<p class="wire-label" style="left:852px; top:52px; width:150px">preview</p>
+<p class="side-note" style="left:1368px; top:58px; width:296px">outside raw/, so no new trigger</p>
+</div>
+<div class="foot"><p class="foot-text">Source: project sheet, Fișa 1</p><p class="pg"></p></div>
+<aside>As described in Fișa 1: a new file in raw/ fires Event Grid, a Function validates it, extracts the technical data, writes a preview to previews/ and upserts a record in Cosmos DB, joined with the film row from filme.csv. Power BI reads the catalog.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="cloud-edge" data-transition="fade">
+<h2 class="title">Edge cases and reprocessing in Azure</h2>
+<div class="kpis">
+<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Status as expected</p><p class="kpi-sub">30 ok · 8 error · 1 skipped, as locally</p></div>
+<div class="kpi"><p class="kpi-num">390/390</p><p class="kpi-label">Fields equal to local</p><p class="kpi-sub">error messages identical too</p></div>
+<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Records after re-upload</p><p class="kpi-sub">same id, new event time, 0.8 s</p></div>
+<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Copy groups found</p><p class="kpi-sub">same contentHash across raw/ and edge/</p></div>
+<div class="kpi"><p class="kpi-num">1 s · 5 s</p><p class="kpi-label">Warm · cold latency</p><p class="kpi-sub">upload → catalog; Flex scales to zero when idle</p></div>
+<div class="kpi"><p class="kpi-num">ș · ( ) · @</p><p class="kpi-label">Odd names work</p><p class="kpi-sub">diacritics, spaces, brackets in blob URLs</p></div>
+</div>
+<div class="foot"><p class="foot-text">18 edge files in raw/edge/ · 1 re-upload · 28.11.2026</p><p class="pg"></p></div>
+<aside>The 18 edge cases went to raw/edge/ so they do not mix with the normal set. All 39 records in Cosmos DB now have the status we expected, and the technical fields and error messages are the same as in the local run. Re-uploading a clip that was already catalogued kept 39 records: the record has the same id, only its event time changed. The content hash finds five groups of identical files under different names. The function itself takes under half a second; the edge batch waited about five seconds because the Flex app had scaled to zero after a few idle minutes, while a warm app catalogues a file in about one second.</aside>
+</section>

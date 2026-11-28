@@ -1,0 +1,31 @@
+<section id="testdata-layout" class="alt" data-transition="fade">
+<h2 class="title">Folders, names, catalog</h2>
+<div class="layout2">
+<div class="card tree">
+<p class="eyebrow">testdata/</p>
+<div class="tree-row"><p class="tree-name">raw/</p><p class="tree-desc">goes to the raw/ zone</p></div>
+<div class="tree-row"><p class="tree-name lvl1">clipuri/</p><p class="tree-desc">S1 · 13 clips</p></div>
+<div class="tree-row"><p class="tree-name lvl1">afise/</p><p class="tree-desc">S2 · 8 images</p></div>
+<div class="tree-row"><p class="tree-name lvl1">catalog/</p><p class="tree-desc">S3 · filme.csv</p></div>
+<div class="tree-row"><p class="tree-name">edge/</p><p class="tree-desc">18 edge cases</p></div>
+<div class="tree-row"><p class="tree-name">manifest.csv</p><p class="tree-desc">expected result per file</p></div>
+<div class="tree-row"><p class="tree-name">README.md</p><p class="tree-desc">CC BY attribution</p></div>
+</div>
+<div class="stack">
+<div class="card">
+<p class="eyebrow">Naming rule</p>
+<p class="rule-code">film_id__variant.ext</p>
+<p class="code">sintel__trailer_720p.mp4 → sintel</p>
+<p class="small-muted">no match in filme.csv → no film metadata, not an error</p>
+</div>
+<div class="card">
+<p class="eyebrow">filme.csv · S3</p>
+<p class="code">film_id,titlu,an,gen,durata_min,licenta,autor,sursa</p>
+<p class="code">sintel,Sintel,2010,Fantasy,15,CC BY 3.0,…</p>
+<p class="small-muted">UTF-8 without BOM · ASCII headers</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="foot-text">Our decision: the file name links a file to its film</p><p class="pg"></p></div>
+<aside>The assignment does not say how a file is matched to its row in the film catalog. We chose a naming rule: everything before the double underscore is the film id. raw/ mirrors the Data Lake zones from U04. CSV headers are ASCII to avoid encoding problems with ă, ș, ț.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="testdata-traps" data-transition="fade">
+<h2 class="title">Traps found in the data</h2>
+<p class="eyebrow">To handle in the Function</p>
+<div class="tiles3 trap-grid">
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">Portrait clips look landscape</p><p class="tile-code">1920×1080 + rotation −90° → 1080×1920</p></div></div>
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">Portrait photos too</p><p class="tile-code">EXIF orientation 6: 4032×3024 → 3024×4032</p></div></div>
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">Variable frame rate</p><p class="tile-code">108900/3631 fps → 29.99</p></div></div>
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">OGV has no average fps</p><p class="tile-code">avg_frame_rate 0/0 → r_frame_rate 24</p></div></div>
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">iPhone JPEG is MPO</p><p class="tile-code">Pillow: MPO → catalog: JPEG</p></div></div>
+<div class="tile"><x-icon name="Warning" class="warn-icon"></x-icon><div><p class="tile-name">Truncated JPEG still opens</p><p class="tile-code">fails only on load() → decode fully</p></div></div>
+</div>
+<div class="obstacle">
+<p class="obstacle-tag">Obstacle</p>
+<p class="obstacle-text"><b>Build script crashed on “afiș”.</b> Cause: the Windows console uses cp1252. Fix: the script prints UTF-8.</p>
+</div>
+<div class="foot"><p class="foot-text">Found by probing every file with ffprobe 9.1 and Pillow</p><p class="pg"></p></div>
+<aside>Each trap would put a wrong value in the catalog if the Function read the metadata naively. They become requirements for the Function and, once handled, obstacle → cause → fix slides. The obstacle at the bottom happened while building the data set and is already fixed.</aside>
+</section>

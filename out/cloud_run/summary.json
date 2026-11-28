@@ -1,0 +1,45 @@
+{
+  "records": 39,
+  "status": {
+    "ok": 30,
+    "error": 8,
+    "skipped": 1
+  },
+  "statusAgreement": "39/39",
+  "copyGroups": [
+    [
+      "raw/afise/elephants_dream__poster.jpg",
+      "raw/edge/afise/MV5BMzI3NTFlOGUtOWE2MS00NDliLWJmODgtYTY3NDA5MmIzMjg5XkEyXkFqcGc@._V1_.jpg",
+      "raw/edge/afise/elephants_dream__afiș_românesc.jpg"
+    ],
+    [
+      "raw/afise/own__screenshot_1920x1080.png",
+      "raw/edge/afise/Screenshot (12).png"
+    ],
+    [
+      "raw/clipuri/sintel__trailer_480p.mp4",
+      "raw/edge/clipuri/sintel__trailer_480p_copy.mp4"
+    ],
+    [
+      "raw/edge/afise/broken__empty.png",
+      "raw/edge/clipuri/broken__empty.mp4"
+    ],
+    [
+      "raw/edge/afise/broken__not_an_image.jpg",
+      "raw/edge/clipuri/broken__not_a_video.mp4",
+      "raw/edge/misc/notes_uploaded_by_mistake.txt"
+    ]
+  ],
+  "missing": [],
+  "technicalFieldsEqual": "390/390",
+  "differences": [],
+  "latencyMs": {
+    "median": 4760,
+    "max": 5772
+  },
+  "functionMs": {
+    "median": 407,
+    "max": 1064
+  },
+  "previews": 30
+}

@@ -1,0 +1,4 @@
+film_id,titlu,an,gen,durata_min,licenta,autor,sursa
+sintel,Sintel,2010,Fantasy,15,CC BY 3.0,Blender Foundation,https://durian.blender.org
+big_buck_bunny,Big Buck Bunny,2008,Comedy,10,CC BY 3.0,Blender Foundation,https://peach.blender.org
+elephants_dream,Elephants Dream,2006,Science fiction,11,CC BY 2.5,"Blender Foundation, Netherlands Media Art Institute",https://orange.blender.org

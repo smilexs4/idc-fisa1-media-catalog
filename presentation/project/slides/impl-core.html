@@ -1,0 +1,17 @@
+<section id="impl-core" data-transition="fade">
+<h2 class="title">One file in, one record out</h2>
+<div class="core">
+<div class="vflow">
+<div class="vstep"><p class="vstep-name">1 · Validate</p><p class="vstep-sub">size · type from content</p></div>
+<x-connector class="vflow-arrow"></x-connector>
+<div class="vstep"><p class="vstep-name">2 · Read metadata</p><p class="vstep-sub">ffprobe · Pillow</p></div>
+<x-connector class="vflow-arrow"></x-connector>
+<div class="vstep"><p class="vstep-name">3 · Preview</p><p class="vstep-sub">320 px JPEG → previews/</p></div>
+<x-connector class="vflow-arrow"></x-connector>
+<div class="vstep"><p class="vstep-name">4 · Record</p><p class="vstep-sub">id = sha1(path) → upsert</p></div>
+</div>
+<p class="json">{<br>&#160;&#160;<span class="json-key">"path"</span>: "raw/clipuri/own__iphone_portrait_6s.mov",<br>&#160;&#160;<span class="json-key">"mediaType"</span>: "video", <span class="json-key">"status"</span>: "ok",<br>&#160;&#160;<span class="json-key">"technical"</span>: {<br>&#160;&#160;&#160;&#160;<span class="json-key">"width"</span>: <span class="json-hl">1080</span>, <span class="json-key">"height"</span>: <span class="json-hl">1920</span>, <span class="json-key">"rotation"</span>: -90,<br>&#160;&#160;&#160;&#160;<span class="json-key">"fps"</span>: 30.0, <span class="json-key">"durationS"</span>: 5.8, <span class="json-key">"videoCodec"</span>: "h264",<br>&#160;&#160;&#160;&#160;<span class="json-key">"container"</span>: "MOV", <span class="json-key">"hasAudio"</span>: true },<br>&#160;&#160;<span class="json-key">"preview"</span>: "previews/clipuri/own__iphone_portrait_6s.mov.jpg",<br>&#160;&#160;<span class="json-key">"filmMatch"</span>: "unknown film id",<br>&#160;&#160;<span class="json-key">"contentHash"</span>: "38fee673…"<br>}</p>
+</div>
+<div class="foot"><p class="foot-text">function_app/catalog_core.py · no Azure code inside, runs locally and in the Function</p><p class="pg"></p></div>
+<aside>The core of the Function is plain Python: it validates the file, reads the technical metadata with ffprobe for video and Pillow for images, writes a small preview into previews/, and builds the catalog record. The record id is derived from the file path, so processing the same file again overwrites the same record. The example is a real record from the local run: the iPhone clip is stored landscape with a -90 degree rotation, and the record shows its real portrait size.</aside>
+</section>

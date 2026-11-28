@@ -1,0 +1,13 @@
+<section id="impl-local-run" class="alt" data-transition="fade">
+<h2 class="title">Local run on the test data</h2>
+<div class="kpis">
+<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Status as expected</p><p class="kpi-sub">30 ok · 8 error · 1 skipped</p></div>
+<div class="kpi"><p class="kpi-num">30/30</p><p class="kpi-label">Synthetic fields exact</p><p class="kpi-sub">size · fps · duration · codec vs FFmpeg input</p></div>
+<div class="kpi"><p class="kpi-num">96/96</p><p class="kpi-label">Reference fields</p><p class="kpi-sub">real clips, posters, photos vs manifest</p></div>
+<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Records after reprocessing</p><p class="kpi-sub">same id, same content</p></div>
+<div class="kpi"><p class="kpi-num">255 ms</p><p class="kpi-label">Median per video</p><p class="kpi-sub">83 ms per image · laptop, with preview</p></div>
+<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Copy groups found</p><p class="kpi-sub">same bytes under different names</p></div>
+</div>
+<div class="foot"><p class="foot-text">scripts/catalog_local.py · out/local_run/report.md · 28.11.2026</p><p class="pg"></p></div>
+<aside>The catalog core ran on all 39 test files on the laptop. Every file got the status the manifest expects, including the 8 broken ones. The synthetic clips, whose real properties we know because we generated them, matched on every checked field. Reprocessing three files left the number of records unchanged. These are the quality and time indicators for the measurements report; the cloud run will be compared against them.</aside>
+</section>

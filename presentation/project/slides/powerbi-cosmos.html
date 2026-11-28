@@ -1,0 +1,16 @@
+<section id="powerbi-cosmos" class="alt" data-transition="fade">
+<h2 class="title">Report switched to Cosmos DB</h2>
+<div class="chain">
+<p class="step">CSV prototype</p>
+<x-connector class="flow-arrow"></x-connector>
+<p class="step">CosmosDB.Contents</p>
+<x-connector class="flow-arrow"></x-connector>
+<p class="step">same 39 · 30 · 8</p>
+<x-connector class="flow-arrow"></x-connector>
+<p class="step">cloud refresh 3 s</p>
+</div>
+<img class="shot obs-shot" src="/_blob/70eb71e34dc6d8780417de6b68d7c7bf" alt="Power BI refresh history: on-demand refresh from 5:39:18 PM to 5:39:21 PM on 28 November 2026, status Completed" style="width:1269px; height:281px">
+<p class="code">flattened columns technical.width, film.titlu … → prefixes stripped, same names as the CSV</p>
+<div class="foot"><p class="foot-text">Azure Cosmos DB v2 connector · Microsoft Entra ID · no account key · 28.11.2026</p><p class="pg"></p></div>
+<aside>The report was built on a CSV exported from the local run. We replaced only its data source: the Azure Cosmos DB v2 connector, signed in with the university account, which has the Cosmos DB data role from our Bicep template, so no account key is stored anywhere. The connector flattens nested fields into columns like technical.width; one Power Query step strips those prefixes, so the columns keep the CSV names and every visual and measure kept working. The numbers did not change, and the first refresh in the Power BI service completed in three seconds.</aside>
+</section>

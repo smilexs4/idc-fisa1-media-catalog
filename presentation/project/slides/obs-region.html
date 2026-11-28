@@ -1,0 +1,22 @@
+<section id="obs-region" data-transition="fade">
+<p class="obs-eyebrow">Obstacle · Azure setup</p>
+<h2 class="obs-title">West Europe is blocked</h2>
+<div class="obs-cols">
+<div class="obs-card"><p class="obs-label">Problem</p><p class="obs-text">The course’s Bicep example deploys to West Europe</p><p class="obs-code">location: 'westeurope'</p></div>
+<div class="obs-card"><p class="obs-label">Cause</p><p class="obs-text">Azure for Students policy allows only 5 regions</p><p class="obs-code">Allowed resource deployment regions</p></div>
+<div class="obs-card obs-fix"><p class="obs-label">Fix</p><p class="obs-text">Read the policy first, deploy to Frankfurt</p><p class="obs-code">az policy assignment list</p></div>
+</div>
+<div class="chips-row">
+<p class="eyebrow">Our subscription</p>
+<div class="chips">
+<p class="chip-region chip-chosen">germanywestcentral · chosen</p>
+<p class="chip-region">francecentral</p>
+<p class="chip-region">spaincentral</p>
+<p class="chip-region">belgiumcentral</p>
+<p class="chip-region">switzerlandnorth</p>
+<p class="chip-region chip-blocked">westeurope · blocked</p>
+</div>
+</div>
+<div class="foot"><p class="foot-text">Found before deploying · 28.11.2026</p><p class="pg"></p></div>
+<aside>The U04 lecture uses westeurope in its Bicep example. On our Azure for Students subscription a policy limits deployments to five regions, so that example would be rejected. We read the policy with the Azure CLI before deploying and picked germanywestcentral (Frankfurt), the closest allowed region to Cluj. Flex Consumption is available in all five.</aside>
+</section>
