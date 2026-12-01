@@ -57,6 +57,8 @@ All resources carry the course tags `curs`, `echipa`, `fisa`.
 | `scripts/get_ffmpeg_linux.py` | downloads the Linux FFmpeg build (MD5-checked) into `function_app/bin/` |
 | `scripts/pack_function.py` | zips `function_app/` for deployment |
 | `scripts/cosmos_check.py` | reads the catalog back from Cosmos DB and compares it with the local run |
+| `scripts/cost_report.py` | actual cost per service from Azure Cost Management, and the cost per file |
+| `docs/measurements.md` | the measurements report (I8): time, quality, cost, against the targets |
 | `testdata/` | 40 test files + `manifest.csv` (expected result per file) + attribution README |
 | `powerbi/catalog_report.pbix` | the Power BI report |
 | `presentation/` | slide deck sources and screenshots |
@@ -165,10 +167,13 @@ python -I scripts/cosmos_check.py "https://<cosmos-idc-…>.documents.azure.com:
 | Real files: fields equal to the manifest | 96/96 | — |
 | Technical fields equal between local and cloud | — | 390/390, error messages identical |
 | Records after reprocessing a file | 39 → 39 | 39 → 39 (same id, new event time) |
-| Time per file | median 255 ms video, 83 ms image | function median 0.5 s |
+| Time per file | median 255 ms video, 95 ms image | function median 0.4 s |
 | Upload → record in the catalog | — | ~1 s warm, ~5 s after scale-to-zero |
 | Failed runs | — | 0 (0 exceptions in Application Insights) |
 | Power BI refresh from Cosmos DB | — | 3 s, completed |
+| Actual cost, 20.11–01.12.2026 | — | €0.0019 for the resource group, ≈ €0.00005 per file |
+
+Every indicator with its target and how it is measured: [`docs/measurements.md`](docs/measurements.md).
 
 The cloud uses FFmpeg 7.0.2 (static Linux build), the laptop FFmpeg 9.1; the results are identical.
 
@@ -194,9 +199,10 @@ The cloud uses FFmpeg 7.0.2 (static Linux build), the laptop FFmpeg 9.1; the res
 | Build script crashed on `afiș` | the Windows console uses cp1252 | the scripts print UTF-8 |
 | iPhone clips not flagged as variable frame rate | 29.992 vs 30 fps is under a 0.01 threshold | threshold 0.001 |
 | `COUNTROWS ( catalog )` fails in Power BI | `CATALOG` is a reserved word in DAX | quote the table: `'catalog'` |
-| Log query failed on `kind` | reserved word in KQL | renamed the column |
+| Log queries failed on `kind`, later on `last` | reserved words in KQL | renamed the columns |
 | Cosmos DB v2 connector returns flattened columns (`technical.width`) | the connector flattens nested documents | one Power Query step strips the prefixes, so the report kept its columns |
-| First file after idle waits ~5 s | Flex Consumption scales to zero | accepted; an always-ready instance would cost money all the time |
+| First file after idle waits ~5 s | Flex Consumption scales to zero | accepted; one always-ready 2 GB instance would cost ≈ $26 a month |
+| Cost query returned HTTP 429 | Cost Management allows only a few queries per minute | `cost_report.py` waits and retries |
 
 Handled in advance, not observed: the empty `CreateFile` event Data Lake storage can send before a
 write (the Function ignores it) and the execute permission a zip made on Windows loses (the
@@ -205,9 +211,15 @@ Function copies FFmpeg to `/tmp` and sets it).
 ## Cost control
 
 Monthly budget `budget-idc-proiect` of €10 on the subscription (credit: €90), email alerts at
-50 %, 80 %, 100 % of actual cost and 100 % of forecast cost. Budgets only warn; resources are
-stopped or deleted after each work session. The measured cost per file is added once Azure's
-cost data for the test runs is available.
+50 %, 80 %, 100 % of actual cost and 100 % of forecast cost. Budgets only warn.
+
+Measured: the whole test (39 files, reprocessing, Power BI refreshes) cost **€0.0019** from
+20.11 to 01.12.2026, about **€0.00005 per file**. Functions, Event Grid and Log Analytics stay
+inside their monthly free amounts; only storage and Cosmos DB requests cost anything. Every
+service is serverless or consumption-based and scales to zero, so nothing has to be stopped
+after a work session. The estimate until 13.01.2027 is about €0.11; details and the cost of
+the alternatives (provisioned Cosmos DB, always-ready instances) are in
+[`docs/measurements.md`](docs/measurements.md).
 
 ## Working as a team
 

@@ -1,0 +1,19 @@
+<section id="requirements" data-transition="fade">
+<h2 class="title title-tight">Functional requirements</h2>
+<table class="fix-table">
+<tr><th style="width:6%; text-align:left">#</th><th style="width:48%; text-align:left">Requirement</th><th style="width:32%; text-align:left">Verified by</th><th style="width:14%; text-align:left">Status</th></tr>
+<tr><td>R1</td><td>New file in raw/ catalogued automatically</td><td>39 uploads → 39 records</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R2</td><td>Video: duration, resolution, codec, fps</td><td>23 clips vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R3</td><td>Image: size, format, EXIF, no GPS</td><td>15 images vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R4</td><td>Unreadable file → status error + reason</td><td>8 broken files → error</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R5</td><td>Preview in previews/, no new trigger</td><td>30 previews, 0 extra runs</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R6</td><td>Film data joined from filme.csv</td><td>filmMatch on every record</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R7</td><td>Reprocessing updates, never duplicates</td><td>re-upload: 39 → 39</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R8</td><td>Transient failure retried (10× in 24 h)</td><td>configured in Bicep</td><td class="todo-cell">test in Dec</td></tr>
+<tr><td>R9</td><td>Report by type, resolution, duration</td><td>Power BI on Cosmos DB</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R10</td><td>No keys in code: managed identity</td><td>Bicep roles, no secrets in Git</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R11</td><td>Upload → record in under 10 s</td><td>1 s warm · 5.8 s max</td><td class="ok-cell">✓ 28.11</td></tr>
+</table>
+<div class="foot"><p class="foot-text">E1 · Requirements · each one has a test file or a measurement</p><p class="pg"></p></div>
+<aside>Eleven numbered requirements, each one checkable. R1 to R7 come straight from Fișa 1: automatic trigger, technical data for clips and images, error status for unreadable files, previews outside raw/, film data from the CSV catalog and reprocessing without duplicates. R8 is the retry rule: Event Grid redelivers up to ten times within 24 hours when the function fails for an infrastructure reason; it is configured but we have not forced a failure yet, so it is the one test left for December. R9 is the report, R10 security and R11 our latency target. The verification column names the test that proves each one; all ran on 28 November on the 39 test files.</aside>
+</section>

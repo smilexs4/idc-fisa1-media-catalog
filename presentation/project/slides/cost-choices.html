@@ -1,0 +1,11 @@
+<section id="cost-choices" data-transition="fade">
+<h2 class="title">Why it costs almost nothing</h2>
+<div class="kpis">
+<div class="kpi"><p class="eyebrow">Cosmos DB</p><p class="kpi-num">€0.0002</p><p class="kpi-label">serverless, pay per request</p><p class="cmp-alt">instead · provisioned 400 RU/s ≈ €21 / month</p></div>
+<div class="kpi"><p class="eyebrow">Azure Functions</p><p class="kpi-num">€0</p><p class="kpi-label">on demand, inside the free grant</p><p class="cmp-alt">instead · 1 always-ready 2 GB instance ≈ $26 / month</p></div>
+<div class="kpi"><p class="eyebrow">Logs</p><p class="kpi-num">€0</p><p class="kpi-label">2.4 MB of 5 GB free</p><p class="cmp-alt">30-day retention · no export</p></div>
+</div>
+<div class="note"><x-icon name="Check" class="note-icon"></x-icon><p class="note-text"><b>Nothing to stop after a session:</b> every service scales to zero when idle</p></div>
+<div class="foot"><p class="foot-text">Alternatives priced from the Azure Retail Prices API · always ready: USD list price</p><p class="pg"></p></div>
+<aside>Three choices keep the bill near zero. Cosmos DB serverless charges only for the requests we make; the smallest provisioned container, 400 request units per second, would cost about 21 euro a month whether we use it or not. Flex Consumption on demand runs only when a file arrives and our runs fit in the monthly free grant; keeping one 2 GB instance always ready would remove the 5-second cold start but cost about 26 dollars a month, more than twice our budget, so we accept the cold start. Logs stay far below the free 5 GB. Because everything scales to zero, the rule to stop compute after each work session is met without doing anything.</aside>
+</section>
