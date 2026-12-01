@@ -250,3 +250,11 @@ section {
 .q-done { border-color: var(--azure); }
 .cmp-alt { font-size: 24px; line-height: 1.35; color: var(--amber); margin: 16px 0 0 0; }
 .demo-num { font-family: var(--code); font-size: 30px; font-weight: 600; color: var(--azure); }
+
+/* R8 retry timeline */
+.ms-dot-fail { background: var(--amber); }
+.ms-dot-fix { background: var(--slate-soft); }
+.rail-fail { background: var(--amber); }
+.rail-ok { background: var(--azure); }
+.ms-title-fail { color: var(--amber); }
+.ms-title-ok { color: var(--azure-deep); font-weight: 600; }

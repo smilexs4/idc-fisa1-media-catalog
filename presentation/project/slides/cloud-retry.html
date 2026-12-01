@@ -1,0 +1,37 @@
+<section id="cloud-retry" data-transition="fade">
+<h2 class="title title-tight">Retry after a failure · R8</h2>
+<!-- event centres x 118, 356, 594, 832, 1070, 1308, 1546 · rail y 174 -->
+<div class="diagram" style="height:320px">
+<div class="rail rail-fail" style="left:118px; top:172px; width:1190px; height:4px"></div>
+<div class="rail rail-ok" style="left:1308px; top:172px; width:238px; height:4px"></div>
+<x-shape kind="ellipse" class="ms-dot" style="left:104px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot ms-dot-fail" style="left:342px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot ms-dot-fail" style="left:580px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot ms-dot-fail" style="left:818px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot ms-dot-fail" style="left:1056px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot ms-dot-fix" style="left:1294px; top:160px"></x-shape>
+<x-shape kind="ellipse" class="ms-dot" style="left:1532px; top:160px"></x-shape>
+<p class="ms-date" style="left:0px; top:96px; width:236px">0 s</p>
+<p class="ms-title" style="left:0px; top:224px; width:236px">Upload</p>
+<p class="ms-date" style="left:238px; top:96px; width:236px">+7 s</p>
+<p class="ms-title ms-title-fail" style="left:238px; top:224px; width:236px">✗ 1st delivery</p>
+<p class="ms-date" style="left:476px; top:96px; width:236px">+18 s</p>
+<p class="ms-title ms-title-fail" style="left:476px; top:224px; width:236px">✗ retry · 10 s</p>
+<p class="ms-date" style="left:714px; top:96px; width:236px">+48 s</p>
+<p class="ms-title ms-title-fail" style="left:714px; top:224px; width:236px">✗ retry · 30 s</p>
+<p class="ms-date" style="left:952px; top:96px; width:236px">+1:48</p>
+<p class="ms-title ms-title-fail" style="left:952px; top:224px; width:236px">✗ retry · 1 min</p>
+<p class="ms-date" style="left:1190px; top:96px; width:236px">+2:36</p>
+<p class="ms-title" style="left:1190px; top:224px; width:236px">Fault fixed</p>
+<p class="ms-date" style="left:1428px; top:96px; width:236px">+6:53</p>
+<p class="ms-title ms-title-ok" style="left:1428px; top:224px; width:236px">✓ retry · 5 min</p>
+</div>
+<div class="stats">
+<div class="stat"><p class="stat-num">4 ✗ → ✓</p><p class="stat-label">failed runs, then delivered</p></div>
+<div class="stat"><p class="stat-num">0 lost</p><p class="stat-label">no manual re-upload</p></div>
+<div class="stat"><p class="stat-num">39 → 39</p><p class="stat-label">records, same id</p></div>
+<div class="stat"><p class="stat-num">390/390</p><p class="stat-label">fields still equal to local</p></div>
+</div>
+<div class="foot"><p class="foot-text">Forced test 01.12.2026 · Cosmos DB container setting broken for 2.5 min · Application Insights · Event Grid metrics</p><p class="pg"></p></div>
+<aside>To test the retry rule we broke the pipeline on purpose: the Function's Cosmos DB container setting pointed to a container that does not exist, and we re-uploaded the Sintel poster. Every run failed with Cosmos DB "not found", so the function raised and Event Grid kept the event. It retried after 10 seconds, 30 seconds and one minute, exactly the documented back-off. After two and a half minutes we restored the setting, and the next retry, five minutes later, wrote the record. Nobody re-uploaded anything. The record kept its id, the catalog still has 39 records, and all 390 technical fields still match the local run. The 7 minutes from upload to record are the test's doing, not normal latency; an outage of up to 24 hours is recovered the same way.</aside>
+</section>

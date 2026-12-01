@@ -12,7 +12,7 @@ before the final presentation (13.01.2027).
 | Function | Flex Consumption FC1, Python 3.14, 2048 MB instances, static FFmpeg 7.0.2 |
 | Test set | 39 files: 21 normal (13 clips, 8 images) in `raw/clipuri`, `raw/afise`; 18 edge cases in `raw/edge/` |
 | Reference | `testdata/manifest.csv` (expected status and fields per file) and the local run on the laptop (FFmpeg 9.1) |
-| Runs | 28.11.2026: normal set at 14:44, edge set at 14:51 (after 7 min idle), one re-upload. No activity since. |
+| Runs | 28.11.2026: normal set at 14:44, edge set at 14:51 (after 7 min idle), one re-upload. 01.12.2026, 18:47–18:56 UTC: forced-failure test (R8). |
 
 ## Indicators against targets
 
@@ -24,11 +24,12 @@ before the final presentation (13.01.2027).
 | Cloud result = local result | 100 % | 390 / 390 | `scripts/cosmos_check.py` |
 | Files with the expected status | 39 / 39 | 39 / 39 | `manifest.csv` |
 | Duplicates after reprocessing | 0 | 0 (39 → 39 records) | re-upload, count in Cosmos DB |
-| Failed runs | 0 | 0 | Application Insights |
+| Failed runs | 0 files lost | 0, apart from 4 forced in the R8 test, all redelivered | Application Insights |
+| Retry after a transient failure (R8) | record written once the fault is fixed | 4 failures, record written at the 5th delivery | forced Cosmos DB error, Application Insights, Event Grid metrics |
 | Cost per file | ≤ €0.001 | ≈ €0.00005 | `scripts/cost_report.py` ÷ 41 runs |
 | Cost per month | ≤ €10 (budget) | €0.0019 so far | `scripts/cost_report.py`, budget `budget-idc-proiect` |
 
-All targets are met. Retries after a transient failure (R8) are configured but not yet forced in a test.
+All targets are met, the retry rule (R8) included: it was tested with a forced failure on 01.12.2026 (section 3).
 
 ## 1 · Time
 
@@ -61,9 +62,32 @@ All targets are met. Retries after a transient failure (R8) are configured but n
 - **Reprocessing:** re-uploading a catalogued file keeps 39 records; the record keeps its `id`
   (`sha1(path)`) and gets a new event time.
 - **Failures:** 0 failed requests and 0 exceptions in Application Insights from 28.11 to 01.12.2026
-  (41 function runs).
-- **Retries:** Event Grid redelivers up to 10 times within 24 h when the function raises (infrastructure
-  errors only; unreadable media is recorded as `error` and not retried). Test with a forced failure: December.
+  (41 function runs), apart from the 4 failures forced in the retry test below.
+- **Retries (R8):** Event Grid redelivers up to 10 times within 24 h when the function raises (infrastructure
+  errors only; unreadable media is recorded as `error` and not retried).
+
+### Forced-failure test, 01.12.2026
+
+The Function's `COSMOS_CONTAINER` setting was pointed at a container that does not exist, so every run
+failed on the Cosmos DB write. Then `raw/afise/sintel__poster.jpg` was re-uploaded, and after 2.5 min the
+setting was restored. Times are from the upload (18:48:34 UTC):
+
+| Time | Event | Result |
+|---|---|---|
+| 0 s | upload (`BlobCreated`) | |
+| +7 s | 1st delivery (includes the cold start) | failed: `CosmosResourceNotFoundError` |
+| +18 s | retry after 10 s | failed |
+| +48 s | retry after 30 s | failed |
+| +1 min 48 s | retry after 1 min | failed |
+| +2 min 36 s | setting restored (the app restarts) | |
+| +6 min 53 s | retry after 5 min | **succeeded**: record written, function 0.46 s |
+
+- Event Grid metrics: 4 failed delivery attempts, 1 successful delivery. The intervals (10 s, 30 s, 1 min,
+  5 min) follow Event Grid's back-off schedule.
+- The record kept its `id` and got the new event id and event time; the catalog still has 39 records,
+  and `scripts/cosmos_check.py` still finds 390 / 390 fields equal to the local run.
+- Nothing had to be re-uploaded by hand. An outage of up to 24 h (Event Grid's limit) is recovered the
+  same way.
 
 ## 4 · Cost
 
@@ -129,6 +153,18 @@ $env:SUBSCRIPTION_ID = az account show --query id -o tsv
 python -I scripts/cost_report.py 2026-11-20 2026-12-31 --rg rg-idc-check --files 41
 ```
 
+The latency figures in section 1 are from the 28.11 runs. Since the R8 test, `cosmos_check.py` reports a
+maximum latency of 413 s: that is the poster's record from the forced-failure test.
+
+Forced-failure test (R8), with the names from the deployment outputs:
+
+```powershell
+az functionapp config appsettings set -g rg-idc-check -n <func-idc-…> --settings COSMOS_CONTAINER=media-r8-missing
+az storage blob upload --account-name <stidc…> -c raw -n afise/sintel__poster.jpg -f testdata/raw/afise/sintel__poster.jpg --overwrite --auth-mode login
+# wait about 2.5 minutes, then restore; the record appears at the next retry
+az functionapp config appsettings set -g rg-idc-check -n <func-idc-…> --settings COSMOS_CONTAINER=media
+```
+
 Failures and log volume (Log Analytics workspace of the resource group, KQL):
 
 ```kusto
@@ -139,5 +175,4 @@ Usage | summarize MB = sum(Quantity) by DataType
 ## Still to do before 13.01.2027
 
 - December cost (a full month running idle, plus the demo) with `scripts/cost_report.py`.
-- Forced-failure test for the retries (R8).
 - Optional: a load test with a few hundred files to measure scaling and cost per file under load.

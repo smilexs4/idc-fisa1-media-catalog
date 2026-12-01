@@ -158,7 +158,7 @@ $env:COSMOS_TOKEN = az account get-access-token --scope https://cosmos.azure.com
 python -I scripts/cosmos_check.py "https://<cosmos-idc-…>.documents.azure.com:443/" out/local_run/catalog.jsonl out/cloud_run
 ```
 
-## Results (28.11.2026)
+## Results (28.11 and 01.12.2026)
 
 | Measurement | Local (laptop) | Azure |
 |---|---|---|
@@ -169,7 +169,8 @@ python -I scripts/cosmos_check.py "https://<cosmos-idc-…>.documents.azure.com:
 | Records after reprocessing a file | 39 → 39 | 39 → 39 (same id, new event time) |
 | Time per file | median 255 ms video, 95 ms image | function median 0.4 s |
 | Upload → record in the catalog | — | ~1 s warm, ~5 s after scale-to-zero |
-| Failed runs | — | 0 (0 exceptions in Application Insights) |
+| Failed runs | — | 0, apart from 4 forced in the retry test |
+| Retry after a failure (R8) | — | Cosmos DB write broken for 2.5 min: 4 failed runs, Event Grid retried after 10 s, 30 s, 1 min, 5 min; record written, still 39 records |
 | Power BI refresh from Cosmos DB | — | 3 s, completed |
 | Actual cost, 20.11–01.12.2026 | — | €0.0019 for the resource group, ≈ €0.00005 per file |
 
