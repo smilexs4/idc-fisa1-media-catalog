@@ -1,17 +1,17 @@
 <section id="arch-deployed" data-transition="fade">
-<h2 class="title title-tight">Architecture as deployed</h2>
+<h2 class="title title-tight">Arhitectura implementată</h2>
 <!-- raw 0,260,296,180  eg 342,260,296,180  fn 684,260,296,180  cosmos 1026,260,296,180  pbi 1368,260,296,180
      appi 342,40,296,120  previews 1026,40,296,120  csv 684,540,296,120  note 1026,540,638,140 -->
 <div class="diagram">
 <div class="node" style="left:0px; top:260px; width:296px; height:180px"><p class="node-svc">ADLS Gen2</p><p class="node-code">raw/</p><p class="node-sub">clipuri/ · afise/</p></div>
-<div class="node" style="left:342px; top:260px; width:296px; height:180px"><p class="node-svc">Event Grid</p><p class="node-name">BlobCreated</p><p class="node-sub">raw/ only · 10 retries in 24 h</p></div>
-<div class="node node-core" style="left:684px; top:260px; width:296px; height:180px"><p class="node-svc">Functions · Flex</p><p class="node-name">Catalog file</p><p class="node-sub">Python 3.14 · FFmpeg 7.0.2</p></div>
-<div class="node" style="left:1026px; top:260px; width:296px; height:180px"><p class="node-svc">Cosmos DB</p><p class="node-name">catalog / media</p><p class="node-sub">serverless · upsert by id</p></div>
-<div class="node" style="left:1368px; top:260px; width:296px; height:180px"><p class="node-svc">Power BI</p><p class="node-name">Report I7</p><p class="node-sub">Entra ID sign-in · cloud refresh</p></div>
-<div class="node" style="left:342px; top:40px; width:296px; height:120px"><p class="node-svc">Application Insights</p><p class="node-name">Logs</p></div>
+<div class="node" style="left:342px; top:260px; width:296px; height:180px"><p class="node-svc">Event Grid</p><p class="node-name">BlobCreated</p><p class="node-sub">doar raw/ · 10 reîncercări în 24 h</p></div>
+<div class="node node-core" style="left:684px; top:260px; width:296px; height:180px"><p class="node-svc">Functions · Flex</p><p class="node-name">Catalogare fișier</p><p class="node-sub">Python 3.14 · FFmpeg 7.0.2</p></div>
+<div class="node" style="left:1026px; top:260px; width:296px; height:180px"><p class="node-svc">Cosmos DB</p><p class="node-name">catalog / media</p><p class="node-sub">serverless · upsert după id</p></div>
+<div class="node" style="left:1368px; top:260px; width:296px; height:180px"><p class="node-svc">Power BI</p><p class="node-name">Raport I7</p><p class="node-sub">autentificare Entra ID · refresh în cloud</p></div>
+<div class="node" style="left:342px; top:40px; width:296px; height:120px"><p class="node-svc">Application Insights</p><p class="node-name">Jurnale</p></div>
 <div class="node" style="left:1026px; top:40px; width:296px; height:120px"><p class="node-svc">ADLS Gen2</p><p class="node-code">previews/</p></div>
 <div class="node" style="left:684px; top:540px; width:296px; height:120px"><p class="node-svc">raw/catalog/ · S3</p><p class="node-code">filme.csv</p></div>
-<div class="node node-note" style="left:1026px; top:540px; width:638px; height:140px"><p class="node-name">No keys in code</p><p class="node-sub">managed identity → Storage Blob Data Owner · Cosmos DB Data Contributor</p></div>
+<div class="node node-note" style="left:1026px; top:540px; width:638px; height:140px"><p class="node-name">Fără chei în cod</p><p class="node-sub">managed identity → Storage Blob Data Owner · Cosmos DB Data Contributor</p></div>
 <x-connector class="wire" x1="296" y1="350" x2="342" y2="350"></x-connector>
 <x-connector class="wire" x1="638" y1="350" x2="684" y2="350"></x-connector>
 <x-connector class="wire" x1="980" y1="350" x2="1026" y2="350"></x-connector>
@@ -19,9 +19,9 @@
 <x-connector class="wire" x1="760" y1="260" x2="638" y2="100" route="vh"></x-connector>
 <x-connector class="wire" x1="904" y1="260" x2="1026" y2="100" route="vh"></x-connector>
 <x-connector class="wire" x1="832" y1="540" x2="832" y2="440"></x-connector>
-<p class="wire-label" style="left:650px; top:52px; width:100px">logs</p>
-<p class="wire-label" style="left:912px; top:52px; width:104px">preview</p>
+<p class="wire-label" style="left:646px; top:52px; width:108px">jurnale</p>
+<p class="wire-label" style="left:912px; top:52px; width:108px">preview</p>
 </div>
 <div class="foot"><p class="foot-text">infra/main.bicep v1 · rg-idc-check · germanywestcentral · 28.11.2026</p><p class="pg"></p></div>
-<aside>What runs in Azure now. A file uploaded to raw/ raises a BlobCreated event; the Event Grid subscription only passes events from raw/ and retries delivery up to 10 times in 24 hours. The Function downloads the file, runs the same catalog core we tested locally with a static Linux FFmpeg, writes the preview to previews/ and upserts the record into Cosmos DB. Logs go to Application Insights. The Function reaches storage and Cosmos DB with its managed identity, so there are no keys in the code. Two problems were handled in advance in the code: the extra empty CreateFile event that Data Lake storage can send, and the execute permission that a zip made on Windows loses. Power BI reads the catalog from Cosmos DB with the university account and refreshes in the cloud.</aside>
+<aside>Ce rulează acum în Azure. Un fișier încărcat în raw/ generează un eveniment BlobCreated; abonamentul Event Grid lasă să treacă doar evenimentele din raw/ și reîncearcă livrarea de până la 10 ori în 24 de ore. Funcția descarcă fișierul, rulează același nucleu de catalogare testat local, cu un FFmpeg static pentru Linux, scrie previzualizarea în previews/ și face upsert la înregistrare în Cosmos DB. Jurnalele merg în Application Insights. Funcția accesează stocarea și Cosmos DB cu managed identity, deci nu există chei în cod. Două probleme au fost tratate din timp în cod: evenimentul gol CreateFile, pe care stocarea Data Lake îl poate trimite în plus, și dreptul de execuție pe care îl pierde o arhivă zip făcută pe Windows. Power BI citește catalogul din Cosmos DB cu contul universității și se reîmprospătează în cloud.</aside>
 </section>

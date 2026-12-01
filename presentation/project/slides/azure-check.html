@@ -1,20 +1,20 @@
 <section id="azure-check" data-transition="fade">
-<h2 class="title">Availability check on Azure for Students</h2>
+<h2 class="title">Verificarea disponibilității în Azure for Students</h2>
 <table class="check-table">
-<tr><th style="width:26%; text-align:left">Service</th><th style="width:40%; text-align:left">Created</th><th style="width:20%; text-align:left">Result</th><th style="width:14%; text-align:left">Time</th></tr>
-<tr><td>ADLS Gen2</td><td>raw · previews · app-package</td><td class="ok-cell">created</td><td>22 s</td></tr>
-<tr><td>Event Grid</td><td>system topic on storage</td><td class="ok-cell">created</td><td>1 s</td></tr>
-<tr><td>Azure Functions</td><td>Flex Consumption · Python 3.14</td><td class="ok-cell">running</td><td>25 s</td></tr>
-<tr><td>Cosmos DB</td><td>serverless · catalog / media</td><td class="ok-cell">created</td><td>1 min 43 s</td></tr>
-<tr><td>Managed identity</td><td>Storage Blob Data Owner</td><td class="ok-cell">assigned</td><td>28 s</td></tr>
-<tr><td>Power BI</td><td>app.powerbi.com · My workspace</td><td class="ok-cell">signed in</td><td>manual</td></tr>
+<tr><th style="width:26%; text-align:left">Serviciu</th><th style="width:40%; text-align:left">Ce am creat</th><th style="width:20%; text-align:left">Rezultat</th><th style="width:14%; text-align:left">Timp</th></tr>
+<tr><td>ADLS Gen2</td><td>raw · previews · app-package</td><td class="ok-cell">creat</td><td>22 s</td></tr>
+<tr><td>Event Grid</td><td>system topic pe stocare</td><td class="ok-cell">creat</td><td>1 s</td></tr>
+<tr><td>Azure Functions</td><td>Flex Consumption · Python 3.14</td><td class="ok-cell">rulează</td><td>25 s</td></tr>
+<tr><td>Cosmos DB</td><td>serverless · catalog / media</td><td class="ok-cell">creat</td><td>1 min 43 s</td></tr>
+<tr><td>Managed identity</td><td>Storage Blob Data Owner</td><td class="ok-cell">atribuit</td><td>28 s</td></tr>
+<tr><td>Power BI</td><td>app.powerbi.com · My workspace</td><td class="ok-cell">autentificat</td><td>manual</td></tr>
 </table>
 <div class="stats">
-<div class="stat"><p class="stat-num">12</p><p class="stat-label">resources, 1 Bicep file</p></div>
-<div class="stat"><p class="stat-num">2 min 18 s</p><p class="stat-label">full deployment</p></div>
-<div class="stat"><p class="stat-num">3.1 s</p><p class="stat-label">first HTTP 200, cold start</p></div>
-<div class="stat"><p class="stat-num">≈ 4 min</p><p class="stat-label">enabling 3 service providers</p></div>
+<div class="stat"><p class="stat-num">12</p><p class="stat-label">resurse, 1 fișier Bicep</p></div>
+<div class="stat"><p class="stat-num">2 min 18 s</p><p class="stat-label">implementarea completă</p></div>
+<div class="stat"><p class="stat-num">3,1 s</p><p class="stat-label">primul HTTP 200, pornire la rece</p></div>
+<div class="stat"><p class="stat-num">≈ 4 min</p><p class="stat-label">activarea a 3 resource providers</p></div>
 </div>
 <div class="foot"><p class="foot-text">infra/main.bicep · rg-idc-check · germanywestcentral · 28.11.2026</p><p class="pg"></p></div>
-<aside>One Bicep template created every Azure resource of the pipeline with the course tags, in the Frankfurt region. Before deploying we had to enable the Event Grid, Web and Cosmos DB resource providers on the subscription, which took about four minutes. Four of the five services from Fișa 1 are confirmed. Power BI is a SaaS product outside Azure and is checked by signing in at app.powerbi.com.</aside>
+<aside>Un singur șablon Bicep a creat toate resursele Azure ale fluxului, cu etichetele cursului, în regiunea Frankfurt. Înainte de implementare a trebuit să activăm pe abonament resource providers pentru Event Grid, Web și Cosmos DB, ceea ce a durat circa patru minute. Patru din cele cinci servicii din Fișa 1 sunt confirmate în Azure. Power BI este un produs SaaS din afara Azure și l-am verificat prin autentificare pe app.powerbi.com.</aside>
 </section>

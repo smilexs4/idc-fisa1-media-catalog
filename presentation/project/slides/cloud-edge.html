@@ -1,13 +1,13 @@
 <section id="cloud-edge" data-transition="fade">
-<h2 class="title">Edge cases and reprocessing in Azure</h2>
+<h2 class="title">Cazuri limită și reprocesare în Azure</h2>
 <div class="kpis">
-<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Status as expected</p><p class="kpi-sub">30 ok · 8 error · 1 skipped, as locally</p></div>
-<div class="kpi"><p class="kpi-num">390/390</p><p class="kpi-label">Fields equal to local</p><p class="kpi-sub">error messages identical too</p></div>
-<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Records after re-upload</p><p class="kpi-sub">same id, new event time, 0.8 s</p></div>
-<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Copy groups found</p><p class="kpi-sub">same contentHash across raw/ and edge/</p></div>
-<div class="kpi"><p class="kpi-num">1 s · 5 s</p><p class="kpi-label">Warm · cold latency</p><p class="kpi-sub">upload → catalog; Flex scales to zero when idle</p></div>
-<div class="kpi"><p class="kpi-num">ș · ( ) · @</p><p class="kpi-label">Odd names work</p><p class="kpi-sub">diacritics, spaces, brackets in blob URLs</p></div>
+<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Starea așteptată</p><p class="kpi-sub">30 ok · 8 error · 1 skipped, ca local</p></div>
+<div class="kpi"><p class="kpi-num">390/390</p><p class="kpi-label">Câmpuri egale cu local</p><p class="kpi-sub">inclusiv mesajele de eroare</p></div>
+<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Înregistrări după reîncărcare</p><p class="kpi-sub">același id, eveniment nou, 0,8 s</p></div>
+<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Grupuri de copii găsite</p><p class="kpi-sub">același contentHash în raw/ și edge/</p></div>
+<div class="kpi"><p class="kpi-num">1 s · 5 s</p><p class="kpi-label">Latență la cald · la rece</p><p class="kpi-sub">încărcare → catalog; Flex scade la zero în pauze</p></div>
+<div class="kpi"><p class="kpi-num">ș · ( ) · @</p><p class="kpi-label">Nume ciudate, fără probleme</p><p class="kpi-sub">diacritice, spații, paranteze în numele fișierelor</p></div>
 </div>
-<div class="foot"><p class="foot-text">18 edge files in raw/edge/ · 1 re-upload · 28.11.2026</p><p class="pg"></p></div>
-<aside>The 18 edge cases went to raw/edge/ so they do not mix with the normal set. All 39 records in Cosmos DB now have the status we expected, and the technical fields and error messages are the same as in the local run. Re-uploading a clip that was already catalogued kept 39 records: the record has the same id, only its event time changed. The content hash finds five groups of identical files under different names. The function itself takes under half a second; the edge batch waited about five seconds because the Flex app had scaled to zero after a few idle minutes, while a warm app catalogues a file in about one second.</aside>
+<div class="foot"><p class="foot-text">18 fișiere limită în raw/edge/ · 1 reîncărcare · 28.11.2026</p><p class="pg"></p></div>
+<aside>Cele 18 cazuri limită au mers în raw/edge/, ca să nu se amestece cu setul normal. Toate cele 39 de înregistrări din Cosmos DB au acum starea așteptată, iar câmpurile tehnice și mesajele de eroare sunt aceleași ca la rularea locală. Reîncărcarea unui clip deja catalogat a păstrat 39 de înregistrări: înregistrarea are același id, s-a schimbat doar momentul evenimentului. Hash-ul conținutului găsește cinci grupuri de fișiere identice sub nume diferite. Funcția în sine durează sub o jumătate de secundă; lotul de cazuri limită a așteptat circa cinci secunde pentru că aplicația Flex scăzuse la zero după câteva minute de pauză, în timp ce o aplicație caldă catalogează un fișier în circa o secundă.</aside>
 </section>

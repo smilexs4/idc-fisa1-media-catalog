@@ -1,18 +1,18 @@
 <section id="traps-fixed" data-transition="fade">
-<h2 class="title">Traps → fixes</h2>
+<h2 class="title">Capcane → soluții</h2>
 <table class="fix-table">
-<tr><th style="width:30%; text-align:left">Trap</th><th style="width:42%; text-align:left">Fix in catalog_core.py</th><th style="width:28%; text-align:left">Checked on</th></tr>
-<tr><td>Portrait clip stored landscape</td><td>swap width / height when rotation is ±90°</td><td>3 iPhone clips → 1080×1920</td></tr>
-<tr><td>Portrait photo, EXIF orientation 6</td><td>swap size; rotate the preview</td><td>3 iPhone photos → 3024×4032</td></tr>
-<tr><td>Variable frame rate</td><td>flag when average ≠ nominal fps</td><td>2 iPhone clips flagged</td></tr>
-<tr><td>OGV fps reported as 0/0</td><td>fall back to the nominal frame rate</td><td>OGV trailer → 24 fps</td></tr>
-<tr><td>iPhone JPEG is MPO</td><td>catalogue as JPEG, keep MPO as detail</td><td>3 iPhone photos</td></tr>
-<tr><td>Truncated JPEG still opens</td><td>decode all pixels before accepting</td><td>broken__truncated.jpg → error</td></tr>
+<tr><th style="width:30%; text-align:left">Capcana</th><th style="width:42%; text-align:left">Soluția în catalog_core.py</th><th style="width:28%; text-align:left">Verificată pe</th></tr>
+<tr><td>Clip portret stocat landscape</td><td>inversăm lățimea / înălțimea la rotație ±90°</td><td>3 clipuri iPhone → 1080×1920</td></tr>
+<tr><td>Poză portret, EXIF orientation 6</td><td>inversăm dimensiunea; rotim previzualizarea</td><td>3 poze iPhone → 3024×4032</td></tr>
+<tr><td>Frecvență de cadre variabilă</td><td>marcăm când media ≠ fps nominal</td><td>2 clipuri iPhone marcate</td></tr>
+<tr><td>OGV raportează fps 0/0</td><td>folosim frecvența nominală</td><td>trailer OGV → 24 fps</td></tr>
+<tr><td>JPEG-ul de iPhone e MPO</td><td>catalogat ca JPEG, MPO păstrat ca detaliu</td><td>3 poze iPhone</td></tr>
+<tr><td>JPEG trunchiat se deschide</td><td>decodăm toți pixelii înainte de acceptare</td><td>broken__truncated.jpg → error</td></tr>
 </table>
 <div class="obstacle">
-<p class="obstacle-tag">Obstacle</p>
-<p class="obstacle-text"><b>The VFR check missed the iPhone clips.</b> Cause: 29.992 vs 30 fps is under the 0.01 threshold. Fix: threshold 0.001.</p>
+<p class="obstacle-tag">Obstacol</p>
+<p class="obstacle-text"><b>Verificarea VFR a ratat clipurile iPhone.</b> Cauza: 29,992 vs 30 fps e sub pragul de 0,01. Soluția: prag 0,001.</p>
 </div>
-<div class="foot"><p class="foot-text">The six traps from the test data, each with a test file that proves the fix</p><p class="pg"></p></div>
-<aside>Each trap found while building the test data now has a fix in the catalog core and a test file that shows it works. The obstacle at the bottom came up during the local run: the first variable-frame-rate check used a 0.01 fps threshold, which did not catch the iPhone clips, whose average is 29.992 fps against a nominal 30. With 0.001 exactly the two variable-rate clips are flagged and no others.</aside>
+<div class="foot"><p class="foot-text">Cele șase capcane din datele de test, fiecare cu un fișier care dovedește soluția</p><p class="pg"></p></div>
+<aside>Fiecare capcană găsită la generarea datelor de test are acum o soluție în nucleul de catalogare și un fișier de test care arată că funcționează. Obstacolul de jos a apărut la rularea locală: prima verificare a frecvenței variabile folosea un prag de 0,01 fps, care nu prindea clipurile de iPhone, cu media de 29,992 fps față de 30 nominal. Cu 0,001 sunt marcate exact cele două clipuri cu frecvență variabilă și niciunul altul.</aside>
 </section>

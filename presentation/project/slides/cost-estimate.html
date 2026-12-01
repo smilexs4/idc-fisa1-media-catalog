@@ -1,21 +1,21 @@
 <section id="cost-estimate" data-transition="fade">
-<h2 class="title title-tight">Cost: estimate vs actual</h2>
+<h2 class="title title-tight">Cost: estimare vs real</h2>
 <table class="fix-table">
-<tr><th style="width:17%; text-align:left">Service</th><th style="width:18%; text-align:left">Tier</th><th style="width:31%; text-align:left">Price · Frankfurt</th><th style="width:17%; text-align:right">Estimate</th><th style="width:17%; text-align:right">Actual</th></tr>
-<tr><td>Functions</td><td>Flex · on demand</td><td>free: 100k GB-s + 250k runs / month</td><td style="text-align:right">€0</td><td style="text-align:right">€0</td></tr>
-<tr><td>Event Grid</td><td>Standard</td><td>free: 100k operations / month</td><td style="text-align:right">€0</td><td style="text-align:right">€0</td></tr>
-<tr><td>Cosmos DB</td><td>serverless</td><td>€0.28 / 1M RU · €0.23 / GB</td><td style="text-align:right">≈ €0.01</td><td style="text-align:right">€0.0002</td></tr>
-<tr><td>ADLS Gen2</td><td>Hot · LRS</td><td>€0.018 / GB-month · €0.064 / 10k writes</td><td style="text-align:right">≈ €0.10</td><td style="text-align:right">€0.0017</td></tr>
-<tr><td>Log Analytics</td><td>pay-as-you-go</td><td>free: 5 GB / month</td><td style="text-align:right">€0</td><td style="text-align:right">€0</td></tr>
-<tr><td>Power BI</td><td>Free</td><td>—</td><td style="text-align:right">€0</td><td style="text-align:right">€0</td></tr>
-<tr class="row-total"><td>Total</td><td></td><td>until 13.01.2027 · so far</td><td style="text-align:right">≈ €0.11</td><td style="text-align:right">€0.0019</td></tr>
+<tr><th style="width:17%; text-align:left">Serviciu</th><th style="width:18%; text-align:left">Nivel</th><th style="width:31%; text-align:left">Preț · Frankfurt</th><th style="width:17%; text-align:right">Estimare</th><th style="width:17%; text-align:right">Real</th></tr>
+<tr><td>Functions</td><td>Flex · la cerere</td><td>gratuit: 100k GB-s + 250k rulări / lună</td><td style="text-align:right">0 €</td><td style="text-align:right">0 €</td></tr>
+<tr><td>Event Grid</td><td>Standard</td><td>gratuit: 100k operații / lună</td><td style="text-align:right">0 €</td><td style="text-align:right">0 €</td></tr>
+<tr><td>Cosmos DB</td><td>serverless</td><td>0,28 € / 1M RU · 0,23 € / GB</td><td style="text-align:right">≈ 0,01 €</td><td style="text-align:right">0,0002 €</td></tr>
+<tr><td>ADLS Gen2</td><td>Hot · LRS</td><td>0,018 € / GB-lună · 0,064 € / 10k scrieri</td><td style="text-align:right">≈ 0,10 €</td><td style="text-align:right">0,0017 €</td></tr>
+<tr><td>Log Analytics</td><td>pay-as-you-go</td><td>gratuit: 5 GB / lună</td><td style="text-align:right">0 €</td><td style="text-align:right">0 €</td></tr>
+<tr><td>Power BI</td><td>Free</td><td>—</td><td style="text-align:right">0 €</td><td style="text-align:right">0 €</td></tr>
+<tr class="row-total"><td>Total</td><td></td><td>până la 13.01.2027 · până acum</td><td style="text-align:right">≈ 0,11 €</td><td style="text-align:right">0,0019 €</td></tr>
 </table>
 <div class="stats">
-<div class="stat"><p class="stat-num">≈ €0.00005</p><p class="stat-label">per file, all included</p></div>
-<div class="stat"><p class="stat-num">≈ 800 RU</p><p class="stat-label">Cosmos DB, whole test</p></div>
-<div class="stat"><p class="stat-num">2.4 MB</p><p class="stat-label">logs of 5 GB free</p></div>
-<div class="stat"><p class="stat-num">€10 / €90</p><p class="stat-label">budget / month · credit</p></div>
+<div class="stat"><p class="stat-num">≈ 0,00005 €</p><p class="stat-label">per fișier, totul inclus</p></div>
+<div class="stat"><p class="stat-num">≈ 800 RU</p><p class="stat-label">Cosmos DB, tot testul</p></div>
+<div class="stat"><p class="stat-num">2,4 MB</p><p class="stat-label">jurnale, din 5 GB gratuiți</p></div>
+<div class="stat"><p class="stat-num">10 € / 90 €</p><p class="stat-label">buget pe lună · credit</p></div>
 </div>
 <div class="foot"><p class="foot-text">Azure Retail Prices API, EUR, germanywestcentral · Cost Management, rg-idc-check, 20.11–01.12.2026</p><p class="pg"></p></div>
-<aside>Prices are the Azure list prices for Frankfurt. The estimate assumes up to a thousand uploads and at most one gigabyte stored until the final presentation; Functions, Event Grid and Log Analytics stay inside their monthly free amounts, so only Cosmos DB requests and storage cost anything, about eleven euro cents in total. The actual cost of our resource group from Azure Cost Management for the whole test so far is 0.19 euro cents: storage 0.17 cents, Cosmos DB 0.02 cents, everything else zero. The Cosmos DB charge corresponds to roughly 800 request units, about 20 per catalogued file including the report reads. The budget is ten euro a month against a credit of ninety.</aside>
+<aside>Prețurile sunt prețurile de listă Azure pentru Frankfurt. Estimarea presupune până la o mie de încărcări și cel mult un gigabyte stocat până la prezentarea finală; Functions, Event Grid și Log Analytics rămân în cotele lunare gratuite, așa că doar cererile Cosmos DB și stocarea costă ceva, circa unsprezece eurocenți în total. Costul real al grupului nostru de resurse din Azure Cost Management, pentru tot testul de până acum, este de 0,19 eurocenți: stocarea 0,17 cenți, Cosmos DB 0,02 cenți, restul zero. Costul Cosmos DB corespunde la circa 800 de request units, cam 20 per fișier catalogat, inclusiv citirile raportului. Bugetul este de zece euro pe lună, la un credit de nouăzeci.</aside>
 </section>

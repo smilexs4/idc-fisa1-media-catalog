@@ -1,17 +1,17 @@
 <section id="cloud-run" class="alt" data-transition="fade">
-<h2 class="title">First run in the cloud</h2>
+<h2 class="title">Prima rulare în cloud</h2>
 <div class="kpis">
-<div class="kpi"><p class="kpi-num">21/21</p><p class="kpi-label">Records in Cosmos DB</p><p class="kpi-sub">one per uploaded file · 21 previews</p></div>
-<div class="kpi"><p class="kpi-num">210/210</p><p class="kpi-label">Fields equal to local</p><p class="kpi-sub">FFmpeg 7.0.2 in Azure vs 9.1 on the laptop</p></div>
-<div class="kpi"><p class="kpi-num">1.0 s</p><p class="kpi-label">Upload → catalog</p><p class="kpi-sub">median · max 5.8 s on a cold start</p></div>
-<div class="kpi"><p class="kpi-num">0.5 s</p><p class="kpi-label">Function time</p><p class="kpi-sub">median · max 1.1 s, with download + preview</p></div>
-<div class="kpi"><p class="kpi-num">0</p><p class="kpi-label">Failed runs</p><p class="kpi-sub">0 exceptions in Application Insights</p></div>
-<div class="kpi"><p class="kpi-num">23 s</p><p class="kpi-label">Upload of 207 MB</p><p class="kpi-sub">21 files · az storage blob upload-batch</p></div>
+<div class="kpi"><p class="kpi-num">21/21</p><p class="kpi-label">Înregistrări în Cosmos DB</p><p class="kpi-sub">una per fișier încărcat · 21 de previzualizări</p></div>
+<div class="kpi"><p class="kpi-num">210/210</p><p class="kpi-label">Câmpuri egale cu local</p><p class="kpi-sub">FFmpeg 7.0.2 în Azure vs 9.1 pe laptop</p></div>
+<div class="kpi"><p class="kpi-num">1,0 s</p><p class="kpi-label">Încărcare → catalog</p><p class="kpi-sub">mediană · max. 5,8 s la pornire la rece</p></div>
+<div class="kpi"><p class="kpi-num">0,5 s</p><p class="kpi-label">Timpul funcției</p><p class="kpi-sub">mediană · max. 1,1 s, cu descărcare + previzualizare</p></div>
+<div class="kpi"><p class="kpi-num">0</p><p class="kpi-label">Rulări eșuate</p><p class="kpi-sub">0 excepții în Application Insights</p></div>
+<div class="kpi"><p class="kpi-num">23 s</p><p class="kpi-label">Încărcarea a 207 MB</p><p class="kpi-sub">21 de fișiere · az storage blob upload-batch</p></div>
 </div>
 <div class="obstacle">
-<p class="obstacle-tag">Obstacle</p>
-<p class="obstacle-text"><b>The log query failed on “kind”.</b> Cause: a reserved word in KQL, like catalog in DAX. Fix: renamed the column.</p>
+<p class="obstacle-tag">Obstacol</p>
+<p class="obstacle-text"><b>Interogarea jurnalelor a eșuat la „kind”.</b> Cauza: cuvânt rezervat în KQL, ca catalog în DAX. Soluția: coloana redenumită.</p>
 </div>
 <div class="foot"><p class="foot-text">scripts/cosmos_check.py · out/cloud_run/summary.json · 28.11.2026</p><p class="pg"></p></div>
-<aside>The 21 media files of the normal test set were uploaded to raw/ in 23 seconds. Every file produced exactly one record in Cosmos DB and one preview. Read back from Cosmos DB and compared with the local run, all 210 checked technical fields are identical, even though Azure runs FFmpeg 7.0.2 and the laptop 9.1. The median time from upload to the record being in the catalog is about one second; the slowest, 5.8 seconds, was the first file after a cold start. Application Insights shows no failed runs and no exceptions.</aside>
+<aside>Cele 21 de fișiere media din setul normal de test au fost încărcate în raw/ în 23 de secunde. Fiecare fișier a produs exact o înregistrare în Cosmos DB și o previzualizare. Citite înapoi din Cosmos DB și comparate cu rularea locală, toate cele 210 câmpuri tehnice verificate sunt identice, deși Azure rulează FFmpeg 7.0.2, iar laptopul 9.1. Timpul median de la încărcare până când înregistrarea apare în catalog este de circa o secundă; cel mai lent, 5,8 secunde, a fost primul fișier după o pornire la rece. Application Insights nu arată nicio rulare eșuată și nicio excepție.</aside>
 </section>

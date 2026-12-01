@@ -1,13 +1,13 @@
 <section id="impl-local-run" class="alt" data-transition="fade">
-<h2 class="title">Local run on the test data</h2>
+<h2 class="title">Rularea locală pe datele de test</h2>
 <div class="kpis">
-<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Status as expected</p><p class="kpi-sub">30 ok · 8 error · 1 skipped</p></div>
-<div class="kpi"><p class="kpi-num">30/30</p><p class="kpi-label">Synthetic fields exact</p><p class="kpi-sub">size · fps · duration · codec vs FFmpeg input</p></div>
-<div class="kpi"><p class="kpi-num">96/96</p><p class="kpi-label">Reference fields</p><p class="kpi-sub">real clips, posters, photos vs manifest</p></div>
-<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Records after reprocessing</p><p class="kpi-sub">same id, same content</p></div>
-<div class="kpi"><p class="kpi-num">255 ms</p><p class="kpi-label">Median per video</p><p class="kpi-sub">83 ms per image · laptop, with preview</p></div>
-<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Copy groups found</p><p class="kpi-sub">same bytes under different names</p></div>
+<div class="kpi"><p class="kpi-num">39/39</p><p class="kpi-label">Starea așteptată</p><p class="kpi-sub">30 ok · 8 error · 1 skipped</p></div>
+<div class="kpi"><p class="kpi-num">30/30</p><p class="kpi-label">Câmpuri sintetice exacte</p><p class="kpi-sub">dimensiune · fps · durată · codec vs intrarea FFmpeg</p></div>
+<div class="kpi"><p class="kpi-num">96/96</p><p class="kpi-label">Câmpuri de referință</p><p class="kpi-sub">clipuri, afișe, poze reale vs manifest</p></div>
+<div class="kpi"><p class="kpi-num">39 → 39</p><p class="kpi-label">Înregistrări după reprocesare</p><p class="kpi-sub">același id, același conținut</p></div>
+<div class="kpi"><p class="kpi-num">255 ms</p><p class="kpi-label">Mediana per clip</p><p class="kpi-sub">95 ms per imagine · laptop, cu previzualizare</p></div>
+<div class="kpi"><p class="kpi-num">5</p><p class="kpi-label">Grupuri de copii găsite</p><p class="kpi-sub">aceiași octeți sub nume diferite</p></div>
 </div>
 <div class="foot"><p class="foot-text">scripts/catalog_local.py · out/local_run/report.md · 28.11.2026</p><p class="pg"></p></div>
-<aside>The catalog core ran on all 39 test files on the laptop. Every file got the status the manifest expects, including the 8 broken ones. The synthetic clips, whose real properties we know because we generated them, matched on every checked field. Reprocessing three files left the number of records unchanged. These are the quality and time indicators for the measurements report; the cloud run will be compared against them.</aside>
+<aside>Nucleul de catalogare a rulat pe laptop pe toate cele 39 de fișiere de test. Fiecare fișier a primit starea pe care o așteaptă manifestul, inclusiv cele 8 stricate. Clipurile sintetice, ale căror proprietăți reale le știm pentru că le-am generat noi, s-au potrivit pe fiecare câmp verificat. Reprocesarea a trei fișiere a lăsat numărul de înregistrări neschimbat. Aceștia sunt indicatorii de calitate și timp pentru raportul de măsurători; rularea din cloud se compară cu ei.</aside>
 </section>

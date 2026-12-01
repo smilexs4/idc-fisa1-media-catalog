@@ -1,19 +1,19 @@
 <section id="requirements" data-transition="fade">
-<h2 class="title title-tight">Functional requirements</h2>
+<h2 class="title title-tight">Cerințe de funcționare</h2>
 <table class="fix-table">
-<tr><th style="width:6%; text-align:left">#</th><th style="width:48%; text-align:left">Requirement</th><th style="width:32%; text-align:left">Verified by</th><th style="width:14%; text-align:left">Status</th></tr>
-<tr><td>R1</td><td>New file in raw/ catalogued automatically</td><td>39 uploads → 39 records</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R2</td><td>Video: duration, resolution, codec, fps</td><td>23 clips vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R3</td><td>Image: size, format, EXIF, no GPS</td><td>15 images vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R4</td><td>Unreadable file → status error + reason</td><td>8 broken files → error</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R5</td><td>Preview in previews/, no new trigger</td><td>30 previews, 0 extra runs</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R6</td><td>Film data joined from filme.csv</td><td>filmMatch on every record</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R7</td><td>Reprocessing updates, never duplicates</td><td>re-upload: 39 → 39</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R8</td><td>Transient failure retried (10× in 24 h)</td><td>forced Cosmos error: 4 ✗ → ✓</td><td class="ok-cell">✓ 01.12</td></tr>
-<tr><td>R9</td><td>Report by type, resolution, duration</td><td>Power BI on Cosmos DB</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R10</td><td>No keys in code: managed identity</td><td>Bicep roles, no secrets in Git</td><td class="ok-cell">✓ 28.11</td></tr>
-<tr><td>R11</td><td>Upload → record in under 10 s</td><td>1 s warm · 5.8 s max</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><th style="width:6%; text-align:left">#</th><th style="width:48%; text-align:left">Cerința</th><th style="width:32%; text-align:left">Verificată prin</th><th style="width:14%; text-align:left">Stare</th></tr>
+<tr><td>R1</td><td>Fișier nou în raw/ catalogat automat</td><td>39 încărcări → 39 înregistrări</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R2</td><td>Video: durată, rezoluție, codec, fps</td><td>23 clipuri vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R3</td><td>Imagine: dimensiuni, format, EXIF, fără GPS</td><td>15 imagini vs manifest</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R4</td><td>Fișier ilizibil → status error + motiv</td><td>8 fișiere stricate → error</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R5</td><td>Previzualizare în previews/, fără declanșare nouă</td><td>30 previzualizări, 0 rulări în plus</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R6</td><td>Datele filmului din filme.csv</td><td>filmMatch în fiecare înregistrare</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R7</td><td>Reprocesarea actualizează, fără duplicate</td><td>reîncărcare: 39 → 39</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R8</td><td>Eșec temporar reîncercat (10× în 24 h)</td><td>eroare Cosmos forțată: 4 ✗ → ✓</td><td class="ok-cell">✓ 01.12</td></tr>
+<tr><td>R9</td><td>Raport pe tip, rezoluție, durată</td><td>Power BI pe Cosmos DB</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R10</td><td>Fără chei în cod: managed identity</td><td>roluri în Bicep, fără secrete în Git</td><td class="ok-cell">✓ 28.11</td></tr>
+<tr><td>R11</td><td>Încărcare → înregistrare în sub 10 s</td><td>1 s la cald · 5,8 s maxim</td><td class="ok-cell">✓ 28.11</td></tr>
 </table>
-<div class="foot"><p class="foot-text">E1 · Requirements · each one has a test file or a measurement</p><p class="pg"></p></div>
-<aside>Eleven numbered requirements, each one checkable. R1 to R7 come straight from Fișa 1: automatic trigger, technical data for clips and images, error status for unreadable files, previews outside raw/, film data from the CSV catalog and reprocessing without duplicates. R8 is the retry rule: Event Grid redelivers up to ten times within 24 hours when the function fails for an infrastructure reason; on 1 December we forced a Cosmos DB failure, four runs failed and the fifth delivery wrote the record. R9 is the report, R10 security and R11 our latency target. The verification column names the test that proves each one; all but R8 ran on 28 November on the 39 test files.</aside>
+<div class="foot"><p class="foot-text">E1 · Cerințe · fiecare are un fișier de test sau o măsurătoare</p><p class="pg"></p></div>
+<aside>Unsprezece cerințe numerotate, fiecare verificabilă. R1–R7 vin direct din Fișa 1: declanșarea automată, datele tehnice pentru clipuri și imagini, starea de eroare pentru fișierele ilizibile, previzualizările în afara raw/, datele filmului din catalogul CSV și reprocesarea fără duplicate. R8 este regula de reîncercare: Event Grid retrimite evenimentul de până la zece ori în 24 de ore când funcția eșuează dintr-un motiv de infrastructură; pe 1 decembrie am forțat o eroare Cosmos DB, patru rulări au eșuat, iar a cincea livrare a scris înregistrarea. R9 este raportul, R10 securitatea, iar R11 ținta noastră de latență. Coloana de verificare numește testul care dovedește fiecare cerință; toate, în afară de R8, au rulat pe 28 noiembrie pe cele 39 de fișiere de test.</aside>
 </section>

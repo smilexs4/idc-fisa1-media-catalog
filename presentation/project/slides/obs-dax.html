@@ -1,12 +1,12 @@
 <section id="obs-dax" data-transition="fade">
-<p class="obs-eyebrow">Obstacle · Power BI</p>
-<h2 class="obs-title">“catalog” is a reserved word</h2>
+<p class="obs-eyebrow">Obstacol · Power BI</p>
+<h2 class="obs-title">„catalog” este cuvânt rezervat</h2>
 <div class="obs-cols">
-<div class="obs-card"><p class="obs-label">Problem</p><p class="obs-text">The first measure would not save</p><p class="obs-code">Files = COUNTROWS ( catalog )</p></div>
-<div class="obs-card"><p class="obs-label">Cause</p><p class="obs-text">CATALOG is a keyword in DAX</p><p class="obs-code">keyword table names need quotes</p></div>
-<div class="obs-card obs-fix"><p class="obs-label">Fix</p><p class="obs-text">Quote the table name in every formula</p><p class="obs-code">COUNTROWS ( 'catalog' )</p></div>
+<div class="obs-card"><p class="obs-label">Problema</p><p class="obs-text">Prima măsură nu se salva</p><p class="obs-code">Files = COUNTROWS ( catalog )</p></div>
+<div class="obs-card"><p class="obs-label">Cauza</p><p class="obs-text">CATALOG este cuvânt cheie în DAX</p><p class="obs-code">numele rezervate cer ghilimele</p></div>
+<div class="obs-card obs-fix"><p class="obs-label">Soluția</p><p class="obs-text">Numele tabelului între ghilimele, în fiecare formulă</p><p class="obs-code">COUNTROWS ( 'catalog' )</p></div>
 </div>
-<img class="shot obs-shot" src="/_blob/d34f78cd00ee34559619bba1cc4a9593" alt="Power BI formula bar showing Files = COUNTROWS ( catalog ) with the error: The syntax for 'catalog' is incorrect" style="width:1152px; height:60px">
-<div class="foot"><p class="foot-text">Found while building the report · 28.11.2026</p><p class="pg"></p></div>
-<aside>We named the Power BI table catalog. The first DAX measure failed with a syntax error because CATALOG is a reserved word in DAX, so a table with that name must be written in single quotes. With 'catalog' in quotes all five measures work.</aside>
+<img class="shot obs-shot" src="/_blob/d34f78cd00ee34559619bba1cc4a9593" alt="Bara de formule Power BI cu Files = COUNTROWS ( catalog ) și eroarea: The syntax for 'catalog' is incorrect" style="width:1152px; height:60px">
+<div class="foot"><p class="foot-text">Găsit la construirea raportului · 28.11.2026</p><p class="pg"></p></div>
+<aside>Am numit tabelul din Power BI catalog. Prima măsură DAX a eșuat cu eroare de sintaxă, pentru că CATALOG este cuvânt rezervat în DAX, așa că un tabel cu acest nume trebuie scris între ghilimele simple. Cu 'catalog' între ghilimele, toate cele cinci măsuri funcționează.</aside>
 </section>

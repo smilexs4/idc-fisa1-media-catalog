@@ -1,19 +1,19 @@
 <section id="challenges" class="alt" data-transition="fade">
-<h2 class="title title-tight">Challenges &amp; solutions</h2>
+<h2 class="title title-tight">Probleme și soluții</h2>
 <table class="fix-table">
-<tr><th style="width:13%; text-align:left">Area</th><th style="width:31%; text-align:left">Problem</th><th style="width:28%; text-align:left">Cause</th><th style="width:28%; text-align:left">Fix</th></tr>
-<tr><td>Azure</td><td>Course example uses westeurope</td><td>student policy: 5 regions</td><td>germanywestcentral</td></tr>
-<tr><td>Deploy</td><td>Event Grid → function link</td><td>function must exist first</td><td>two-pass Bicep</td></tr>
-<tr><td>Function</td><td>No FFmpeg on Flex Consumption</td><td>no custom image, zip drops +x</td><td>static build → /tmp, chmod</td></tr>
-<tr><td>Test data</td><td>Build crashed on “afiș”</td><td>console in cp1252</td><td>print UTF-8</td></tr>
-<tr><td>Metadata</td><td>iPhone VFR not flagged</td><td>29.992 vs 30 under 0.01</td><td>threshold 0.001</td></tr>
-<tr><td>Power BI</td><td>COUNTROWS ( catalog ) fails</td><td>CATALOG reserved in DAX</td><td>quote 'catalog'</td></tr>
-<tr><td>Power BI</td><td>Columns named technical.width</td><td>connector flattens JSON</td><td>strip prefixes in Power Query</td></tr>
-<tr><td>Power BI</td><td>Report can't be shared</td><td>Free license</td><td>.pbix in Git</td></tr>
-<tr><td>Logs</td><td>KQL fails on kind, last</td><td>reserved words in KQL</td><td>renamed columns</td></tr>
-<tr><td>Costs</td><td>Cost query: HTTP 429</td><td>few queries per minute</td><td>script waits, retries</td></tr>
-<tr><td>Latency</td><td>First file after idle ≈ 5 s</td><td>scale to zero</td><td>accepted · see costs</td></tr>
+<tr><th style="width:13%; text-align:left">Domeniu</th><th style="width:31%; text-align:left">Problema</th><th style="width:28%; text-align:left">Cauza</th><th style="width:28%; text-align:left">Soluția</th></tr>
+<tr><td>Azure</td><td>Exemplul de la curs folosește westeurope</td><td>politica de student: 5 regiuni</td><td>germanywestcentral</td></tr>
+<tr><td>Implementare</td><td>Legătura Event Grid → funcție</td><td>funcția trebuie să existe întâi</td><td>Bicep în două treceri</td></tr>
+<tr><td>Funcție</td><td>Fără FFmpeg pe Flex Consumption</td><td>fără imagine proprie, zip-ul pierde +x</td><td>build static → /tmp, chmod</td></tr>
+<tr><td>Date de test</td><td>Generarea a căzut la „afiș”</td><td>consola în cp1252</td><td>afișare în UTF-8</td></tr>
+<tr><td>Metadate</td><td>VFR de iPhone nemarcat</td><td>29,992 vs 30 sub 0,01</td><td>prag 0,001</td></tr>
+<tr><td>Power BI</td><td>COUNTROWS ( catalog ) eșuează</td><td>CATALOG rezervat în DAX</td><td>'catalog' între ghilimele</td></tr>
+<tr><td>Power BI</td><td>Coloane numite technical.width</td><td>conectorul aplatizează JSON</td><td>prefixe eliminate în Power Query</td></tr>
+<tr><td>Power BI</td><td>Raportul nu se poate partaja</td><td>licență Free</td><td>.pbix în Git</td></tr>
+<tr><td>Jurnale</td><td>KQL eșuează la kind, last</td><td>cuvinte rezervate în KQL</td><td>coloane redenumite</td></tr>
+<tr><td>Costuri</td><td>Interogarea de cost: HTTP 429</td><td>puține interogări pe minut</td><td>scriptul așteaptă, reîncearcă</td></tr>
+<tr><td>Latență</td><td>Primul fișier după pauză ≈ 5 s</td><td>scalare la zero</td><td>acceptat · vezi costurile</td></tr>
 </table>
-<div class="foot"><p class="foot-text">Details on the slides where each one came up · README › Obstacles and fixes</p><p class="pg"></p></div>
-<aside>Everything that did not work the first time, in one place. Three were Azure-specific: the region policy of the student subscription, the Event Grid subscription that can only point at a function that already exists, and the missing FFmpeg on Flex Consumption, which we solved with a static Linux build copied to a writable folder at start. Two came from our own code and data. Four came from Power BI and the log queries, three of them reserved words: CATALOG in DAX, kind and last in KQL. The last line is a trade-off rather than a bug: the first file after an idle period waits about five seconds, and removing that would cost more than our whole budget.</aside>
+<div class="foot"><p class="foot-text">Detalii pe slide-urile unde a apărut fiecare · README › Obstacles and fixes</p><p class="pg"></p></div>
+<aside>Tot ce nu a mers din prima, într-un singur loc. Trei au fost specifice Azure: politica de regiuni a abonamentului de student, abonamentul Event Grid care poate indica doar o funcție deja existentă și lipsa FFmpeg pe Flex Consumption, rezolvată cu un build static pentru Linux copiat la pornire într-un folder cu drept de scriere. Două au venit din propriul cod și din date. Patru au venit din Power BI și din interogările de jurnale, trei dintre ele cuvinte rezervate: CATALOG în DAX, kind și last în KQL. Ultimul rând este un compromis, nu o eroare: primul fișier după o pauză așteaptă circa cinci secunde, iar eliminarea acestei așteptări ar costa mai mult decât tot bugetul nostru.</aside>
 </section>

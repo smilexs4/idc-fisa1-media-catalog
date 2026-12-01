@@ -1,17 +1,17 @@
 <section id="indicators" data-transition="fade">
-<h2 class="title title-tight">Indicators: target vs measured</h2>
+<h2 class="title title-tight">Indicatori: țintă vs măsurat</h2>
 <table class="fix-table">
-<tr><th style="width:27%; text-align:left">Indicator</th><th style="width:13%; text-align:left">Target</th><th style="width:28%; text-align:left">Measured</th><th style="width:32%; text-align:left">How</th></tr>
-<tr><td>Time · upload → record</td><td>≤ 10 s</td><td class="ok-cell">1.0 s warm · 5.8 s max</td><td>eventTime → catalogedAt per record</td></tr>
-<tr><td>Time · function per file</td><td>≤ 2 s</td><td class="ok-cell">0.4 s median · 1.1 s max</td><td>functionMs per record</td></tr>
-<tr><td>Quality · fields vs reference</td><td>100 %</td><td class="ok-cell">126 / 126</td><td>manifest.csv · synthetic clips</td></tr>
-<tr><td>Quality · cloud = local</td><td>100 %</td><td class="ok-cell">390 / 390</td><td>scripts/cosmos_check.py</td></tr>
-<tr><td>Quality · expected status</td><td>39 / 39</td><td class="ok-cell">39 / 39</td><td>manifest.csv</td></tr>
-<tr><td>Robustness · duplicates</td><td>0</td><td class="ok-cell">0 · 39 → 39</td><td>re-upload, count in Cosmos DB</td></tr>
-<tr><td>Robustness · failed runs</td><td>0 lost</td><td class="ok-cell">0 · 4 forced, all retried</td><td>Application Insights</td></tr>
-<tr><td>Cost · per file</td><td>≤ €0.001</td><td class="ok-cell">≈ €0.00005</td><td>Cost Management ÷ 41 runs</td></tr>
-<tr><td>Cost · per month</td><td>≤ €10</td><td class="ok-cell">€0.0019 so far</td><td>scripts/cost_report.py · budget</td></tr>
+<tr><th style="width:27%; text-align:left">Indicator</th><th style="width:13%; text-align:left">Țintă</th><th style="width:28%; text-align:left">Măsurat</th><th style="width:32%; text-align:left">Cum</th></tr>
+<tr><td>Timp · încărcare → înregistrare</td><td>≤ 10 s</td><td class="ok-cell">1,0 s la cald · 5,8 s max.</td><td>eventTime → catalogedAt per înregistrare</td></tr>
+<tr><td>Timp · funcția per fișier</td><td>≤ 2 s</td><td class="ok-cell">0,4 s mediană · 1,1 s max.</td><td>functionMs per înregistrare</td></tr>
+<tr><td>Calitate · câmpuri vs referință</td><td>100 %</td><td class="ok-cell">126 / 126</td><td>manifest.csv · clipuri sintetice</td></tr>
+<tr><td>Calitate · cloud = local</td><td>100 %</td><td class="ok-cell">390 / 390</td><td>scripts/cosmos_check.py</td></tr>
+<tr><td>Calitate · starea așteptată</td><td>39 / 39</td><td class="ok-cell">39 / 39</td><td>manifest.csv</td></tr>
+<tr><td>Robustețe · duplicate</td><td>0</td><td class="ok-cell">0 · 39 → 39</td><td>reîncărcare, numărare în Cosmos DB</td></tr>
+<tr><td>Robustețe · rulări eșuate</td><td>0 pierdute</td><td class="ok-cell">0 · 4 forțate, toate reîncercate</td><td>Application Insights</td></tr>
+<tr><td>Cost · per fișier</td><td>≤ 0,001 €</td><td class="ok-cell">≈ 0,00005 €</td><td>Cost Management ÷ 41 rulări</td></tr>
+<tr><td>Cost · pe lună</td><td>≤ 10 €</td><td class="ok-cell">0,0019 € până acum</td><td>scripts/cost_report.py · buget</td></tr>
 </table>
-<div class="foot"><p class="foot-text">E1 · Validation · I8 measurements report · 28.11–01.12.2026</p><p class="pg"></p></div>
-<aside>Each indicator has a target, the value we measured and the way we measured it. Time: every catalog record stores the Event Grid event time and the moment it was written, so the latency comes from the data itself; warm it is about one second, the worst case was 5.8 seconds right after the app had scaled to zero. Quality: 126 technical fields checked against the manifest and the parameters of the synthetic clips, and 390 fields identical between the cloud and the laptop. Robustness: re-uploading did not create duplicates, and Application Insights shows no failed run except the four we forced in the retry test, which Event Grid redelivered. Cost comes from Azure Cost Management: about 0.2 euro cents for the whole test so far, divided by 41 function runs. The targets are the team's; we can tighten them in January.</aside>
+<div class="foot"><p class="foot-text">E1 · Validare · raportul de măsurători I8 · 28.11–01.12.2026</p><p class="pg"></p></div>
+<aside>Fiecare indicator are o țintă, valoarea măsurată și modul de măsurare. Timp: fiecare înregistrare din catalog păstrează momentul evenimentului Event Grid și momentul scrierii, așa că latența vine din datele înseși; la cald e de circa o secundă, cel mai rău caz a fost 5,8 secunde, imediat după ce aplicația scăzuse la zero. Calitate: 126 de câmpuri tehnice verificate față de manifest și de parametrii clipurilor sintetice, și 390 de câmpuri identice între cloud și laptop. Robustețe: reîncărcarea nu a creat duplicate, iar Application Insights nu arată nicio rulare eșuată, în afară de cele patru forțate în testul de reîncercare, pe care Event Grid le-a relivrat. Costul vine din Azure Cost Management: circa 0,2 eurocenți pentru tot testul de până acum, împărțit la 41 de rulări ale funcției. Țintele sunt stabilite de echipă; le putem strânge în ianuarie.</aside>
 </section>
